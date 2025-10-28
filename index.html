@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <!-- Metadatos -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Abastecedor - Restaurante Gratitude</title>
+
+    <!-- Bootstrap 5 + Font Awesome -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img src="img/logo.jpeg" alt="Restaurante Gratitude" />
+          Restaurante Gratitude
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Volver al Sitio</a>
+            </li>
+          </ul>
+          <div class="d-flex ms-lg-3 mt-3 mt-lg-0">
+            <a
+              href="#"
+              class="btn btn-outline-success btn-custom"
+              id="logoutBtn"
+            >
+              <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== PÁGINA DE PERFIL ==================== -->
+    <section class="py-5">
+      <div class="container">
+        <div class="profile-container">
+          <div class="profile-header">
+            <img src="https://th.bing.com/th/id/OIP.i_hW08xv4h884VuwK7FAOAHaLH?w=143&h=215&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Andres Fernando" class="avatar" onclick="editAvatar()">
+            <div class="profile-info">
+              <h1 class="profile-name">
+                Andres Fernando
+                <span class="verified-badge">✓</span>
+              </h1>
+              <p class="profile-email">johnson@example.com</p>
+            </div>
+            <button class="edit-btn" onclick="toggleEditMode()">Editar Perfil</button>
+          </div>
+
+          <div class="section">
+            <h2 class="section-title">Detalles personales</h2>
+            <div class="details-grid" id="personalDetails">
+              <div class="detail-item">
+                <span class="detail-label">Nombre completo:</span>
+                <span class="detail-value editable" data-field="fullName">Andres Fernando</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Fecha de nacimiento:</span>
+                <span class="detail-value editable" data-field="dob">1 de enero de 1987</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Género:</span>
+                <select class="detail-value editable" data-field="gender" style="display: none;">
+                  <option value="Femenino">Femenino</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Otro">Otro</option>
+                </select>
+                <span class="detail-value" data-field="gender">Masculino</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Nacionalidad:</span>
+                <span class="detail-value editable" data-field="nationality">Americana</span>
+              </div>
+              <div class="detail-item address-row">
+                <span class="detail-label">Dirección:</span>
+                <span class="detail-value editable" data-field="address">
+                  <img src="https://flagcdn.com/16x12/us.png" alt="Bandera de EE.UU." class="flag">
+                  California - Estados Unidos
+                </span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Número de teléfono:</span>
+                <span class="detail-value editable" data-field="phone">(213) 555-1234</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Correo electrónico:</span>
+                <span class="detail-value editable" data-field="email">johnson@example.com</span>
+              </div>
+              <div class="detail-item bio-section">
+                <span class="detail-label">Biografía:</span>
+                <textarea class="detail-value editable bio-textarea" data-field="bio" style="display: none;">Ingeniero de software apasionado por la IA y el aprendizaje automático. Disfruta haciendo senderismo y leyendo novelas de ciencia ficción.</textarea>
+                <span class="detail-value" data-field="bio">Ingeniero de software apasionado por la IA y el aprendizaje automático. Disfruta haciendo senderismo y leyendo novelas de ciencia ficción.</span>
+              </div>
+              <div class="detail-item interests-section">
+                <span class="detail-label">Intereses:</span>
+                <div class="interests-tags" id="interestsTags">
+                  <span class="interest-tag">IA</span>
+                  <span class="interest-tag">Senderismo</span>
+                  <span class="interest-tag">Ciencia ficción</span>
+                </div>
+                <input type="text" class="detail-input editable" data-field="interests" placeholder="Agregar interés (separado por comas)" style="display: none; margin-top: 4px;">
+              </div>
+            </div>
+          </div>
+
+          <div class="section security-section">
+            <h2 class="section-title">Configuración de seguridad</h2>
+            <div class="details-grid" id="securityDetails">
+              <div class="detail-item">
+                <span class="detail-label">Contraseña actual:</span>
+                <div class="password-field">
+                  <input type="password" class="detail-input editable password-input" data-field="currentPassword" placeholder="Ingresa la contraseña actual" style="display: none;">
+                  <button class="toggle-password editable" onclick="togglePassword(this)" style="display: none;">👁️</button>
+                </div>
+                <span class="detail-value">••••••••</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Nueva contraseña:</span>
+                <div class="password-field">
+                  <input type="password" class="detail-input editable password-input" data-field="newPassword" placeholder="Ingresa nueva contraseña" style="display: none;">
+                  <button class="toggle-password editable" onclick="togglePassword(this)" style="display: none;">👁️</button>
+                </div>
+                <span class="detail-value">••••••••</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Autenticación de dos factores:</span>
+                <span class="detail-value editable" data-field="2fa" style="display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" id="2fa" checked>
+                  <label for="2fa">Habilitada</label>
+                </span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Último inicio de sesión:</span>
+                <span class="detail-value">28 de octubre de 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para el perfil -->
+    <script src="script.js"></script>
+  </body>
+</html>
